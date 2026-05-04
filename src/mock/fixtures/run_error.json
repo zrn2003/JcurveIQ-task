@@ -1,0 +1,12 @@
+[
+  { "type": "run_started", "timestamp": "2023-10-27T10:00:00Z" },
+  { "type": "agent_thought", "task_id": "coordinator", "agent": "Coordinator", "text": "Starting the process..." },
+  { "type": "task_spawned", "task_id": "t_001", "task_name": "Search for latest reports", "agent": "SearchAgent" },
+  { "type": "tool_call", "task_id": "t_001", "tool_name": "web_search", "input": "latest Q3 AI reports 2023" },
+  { "type": "tool_result", "task_id": "t_001", "tool_name": "web_search", "output": "Found 3 relevant reports: Report A, Report B, Report C" },
+  { "type": "partial_output", "task_id": "t_001", "output": "I found 3 relevant reports: Report A, Report B, Report C.", "is_final": true, "quality_score": 0.95 },
+  { "type": "task_spawned", "task_id": "t_002", "task_name": "Extract data from Report A", "agent": "ExtractionAgent", "parallel_group": "extraction_group" },
+  { "type": "task_spawned", "task_id": "t_003", "task_name": "Extract data from Report B", "agent": "ExtractionAgent", "parallel_group": "extraction_group" },
+  { "type": "tool_call", "task_id": "t_002", "tool_name": "read_pdf", "input": "Report A.pdf" },
+  { "type": "run_error", "error": "Fatal Error: Database connection lost. Cannot proceed with task t_002." }
+]

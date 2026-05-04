@@ -1,0 +1,154 @@
+[
+  {
+    "type": "run_started",
+    "run_id": "r_002",
+    "query": "Compare Tesla free cash flow vs BYD and Rivian (2020–2023)",
+    "timestamp": 1700100000000,
+    "_delay": 0
+  },
+  {
+    "type": "agent_thought",
+    "task_id": "coordinator",
+    "thought": "Fetching Tesla FCF first, then spawning parallel tasks for BYD and Rivian. BYD filings may require translation layer.",
+    "timestamp": 1700100001000,
+    "_delay": 900
+  },
+  {
+    "type": "task_spawned",
+    "task_id": "t_101",
+    "label": "Fetch Tesla 10-K filings (2020–2023)",
+    "agent": "filing_fetcher",
+    "spawned_by": "coordinator",
+    "parallel_group": null,
+    "depends_on": [],
+    "timestamp": 1700100002000,
+    "_delay": 800
+  },
+  {
+    "type": "task_update",
+    "task_id": "t_101",
+    "status": "running",
+    "error": null,
+    "reason": null,
+    "message": null,
+    "timestamp": 1700100002200,
+    "_delay": 200
+  },
+  {
+    "type": "tool_call",
+    "task_id": "t_101",
+    "tool": "sec_edgar_search",
+    "input_summary": "ticker=TSLA, form=10-K, years=2020–2023",
+    "timestamp": 1700100003000,
+    "_delay": 800
+  },
+  {
+    "type": "tool_result",
+    "task_id": "t_101",
+    "tool": "sec_edgar_search",
+    "output_summary": "4 filings found. Extracting FCF data.",
+    "timestamp": 1700100004500,
+    "_delay": 1500
+  },
+  {
+    "type": "partial_output",
+    "task_id": "t_101",
+    "content": "Tesla FCF: 2020 $2.8B | 2021 $4.9B | 2022 $7.6B | 2023 $4.4B (capex surge impacted 2023).",
+    "is_final": true,
+    "quality_score": 0.89,
+    "timestamp": 1700100006000,
+    "_delay": 1500
+  },
+  {
+    "type": "task_update",
+    "task_id": "t_101",
+    "status": "complete",
+    "error": null,
+    "reason": null,
+    "message": null,
+    "timestamp": 1700100006100,
+    "_delay": 100
+  },
+  {
+    "type": "task_spawned",
+    "task_id": "t_102",
+    "label": "Fetch BYD annual report filings (2020–2023)",
+    "agent": "filing_fetcher",
+    "spawned_by": "coordinator",
+    "parallel_group": "peer_fetch_group",
+    "depends_on": ["t_101"],
+    "timestamp": 1700100006500,
+    "_delay": 500
+  },
+  {
+    "type": "task_spawned",
+    "task_id": "t_103",
+    "label": "Fetch Rivian 10-K filings (2021–2023)",
+    "agent": "filing_fetcher",
+    "spawned_by": "coordinator",
+    "parallel_group": "peer_fetch_group",
+    "depends_on": ["t_101"],
+    "timestamp": 1700100006500,
+    "_delay": 0
+  },
+  {
+    "type": "task_update",
+    "task_id": "t_102",
+    "status": "running",
+    "error": null,
+    "reason": null,
+    "message": null,
+    "timestamp": 1700100006700,
+    "_delay": 200
+  },
+  {
+    "type": "task_update",
+    "task_id": "t_103",
+    "status": "running",
+    "error": null,
+    "reason": null,
+    "message": null,
+    "timestamp": 1700100006700,
+    "_delay": 0
+  },
+  {
+    "type": "tool_call",
+    "task_id": "t_102",
+    "tool": "hkex_filing_search",
+    "input_summary": "ticker=1211.HK, report_type=annual, years=2020–2023, lang=en",
+    "timestamp": 1700100007200,
+    "_delay": 600
+  },
+  {
+    "type": "tool_call",
+    "task_id": "t_103",
+    "tool": "sec_edgar_search",
+    "input_summary": "ticker=RIVN, form=10-K, years=2021–2023",
+    "timestamp": 1700100007400,
+    "_delay": 200
+  },
+  {
+    "type": "tool_result",
+    "task_id": "t_103",
+    "tool": "sec_edgar_search",
+    "output_summary": "3 filings found for RIVN. Extracting cash flow statements.",
+    "timestamp": 1700100008800,
+    "_delay": 1400
+  },
+  {
+    "type": "partial_output",
+    "task_id": "t_103",
+    "content": "Rivian FCF deeply negative throughout: 2021 -$4.9B | 2022 -$6.4B | 2023 -$3.9B. Improving trajectory but still pre-profitability.",
+    "is_final": false,
+    "quality_score": null,
+    "timestamp": 1700100009500,
+    "_delay": 800
+  },
+  {
+    "type": "run_error",
+    "run_id": "r_002",
+    "message": "Coordinator encountered an unrecoverable error: translation service for BYD HKEX filings is unavailable. Partial results may be available for completed tasks.",
+    "timestamp": 1700100010000,
+    "_delay": 700
+  }
+]
