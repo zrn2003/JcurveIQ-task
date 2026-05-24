@@ -42,7 +42,7 @@ package.json
    npm run dev
    ```
 
-## How to switch fixtures
+## How to switch fixtures :
 The UI provides two sidebar buttons:
 - **Run Success**: Triggers `mockEmitter.play('success')` which reads from `run_success.json`.
 - **Run Error**: Triggers `mockEmitter.play('error')` which reads from `run_error.json`.
